@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlindBook — Pricing & Segments</title>
+<meta name="description" content="BlindBook pricing and segmentation — Solo, Hunt Crew, Club, Outfitter, and Land Manager. Multi-species support for waterfowl, deer, upland, hog, and gator.">
+<meta property="og:title" content="BlindBook — Pricing & Segments">
+<meta property="og:description" content="One platform. Built for five different jobs — from the hunter tracking every bird, to the landowner managing leases across thousands of acres.">
+<meta property="og:type" content="website">
+<!--
+  INTERNAL OPEN ITEMS (not customer-visible)
+  As of 2026-04-22, these are still pending:
+  1. Outfitter Solo-vs-Team sign-up wizard copy — Andrew Lux owns, bundles with signup flow rebuild #44/#58
+  2. BandID technical feasibility — Andrew K to spike; currently marketed as Pro/Crew/Club/Outfitter feature
+  3. "Map layers / tags" under Club — Andrew K needs definition or this gets cut
+  4. Club base above ~100 members — sales-led conversation, no published overage
+  5. Confirm $199 (not $180) is final Outfitter Team price — one message in the thread said $180
+  Ship checklist: owners + dates go in Linear BB-* tickets.
+-->
+<style>
+:root { color-scheme: light; --bg: #FAF8F3; --card: #FFFFFF; --primary: #4A6B7C; --primary-dark: #2C3E4A; --accent: #B8884A; --accent-soft: #F0E4CC; --text: #1A2428; --muted: #6C7B7C; --border: #E5E0D5; --border-soft: #F0EBE0; --success: #5A7A4A; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+header { padding: 20px 0; border-bottom: 1px solid var(--border-soft); background: var(--card); }
+.logo { font-family: Georgia, 'Cambria', serif; font-size: 22px; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.5px; }
+.hero { padding: 72px 0 48px; text-align: center; background: linear-gradient(180deg, #FAF8F3 0%, #F2EEDD 100%); border-bottom: 1px solid var(--border-soft); }
+.hero h1 { font-family: Georgia, 'Cambria', serif; font-size: 48px; font-weight: 700; color: var(--primary-dark); letter-spacing: -1px; margin-bottom: 16px; line-height: 1.15; }
+.hero .subtitle { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto; }
+.hero .question { margin-top: 40px; font-family: Georgia, serif; font-style: italic; font-size: 22px; color: var(--accent); }
+.cards-section { padding: 40px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 24px 18px; cursor: pointer; transition: all 0.2s ease; text-align: center; }
+.card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(74,107,124,0.12); }
+.card.active { border-color: var(--primary); background: #F0F4F6; box-shadow: 0 4px 16px rgba(74,107,124,0.18); }
+.card .icon { width: 42px; height: 42px; margin: 0 auto 14px; color: var(--primary); }
+.card h3 { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+.card-tagline { font-size: 12px; color: var(--muted); margin-bottom: 12px; font-style: italic; min-height: 32px; }
+.card-price { font-size: 13px; font-weight: 600; color: var(--accent); font-family: 'SF Mono', Menlo, Consolas, monospace; }
+.detail { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 48px; margin-bottom: 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+.detail-header { display: flex; align-items: center; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--border-soft); margin-bottom: 32px; }
+.detail-header .icon { width: 56px; height: 56px; background: #F0F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0; padding: 14px; }
+.detail-header h2 { font-family: Georgia, serif; font-size: 36px; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.5px; margin-bottom: 4px; }
+.detail-header .detail-tagline { font-style: italic; color: var(--muted); font-size: 15px; }
+.detail-grid { display: grid; grid-template-columns: 380px 1fr; gap: 48px; }
+.detail-section { margin-bottom: 28px; }
+.detail-section:last-child { margin-bottom: 0; }
+.detail-section h4 { font-family: Georgia, serif; font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.detail-section p { color: var(--text); font-size: 15px; line-height: 1.6; }
+.price-card { background: linear-gradient(135deg, #F0F4F6 0%, #F7F3E8 100%); border-radius: 10px; padding: 24px; margin-bottom: 24px; border: 1px solid var(--border-soft); }
+.price-card .headline { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 22px; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.5px; }
+.price-card .annual { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.price-card .fee { font-size: 13px; color: var(--accent); margin-top: 6px; font-weight: 500; }
+.scaling { font-size: 13px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-style: italic; }
+.tiers-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.tier-card { background: linear-gradient(135deg, #F0F4F6 0%, #F7F3E8 100%); border: 1px solid var(--border-soft); border-radius: 10px; padding: 18px; position: relative; }
+.tier-card h5 { font-family: Georgia, serif; font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+.tier-card .tier-price { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.5px; margin-bottom: 6px; }
+.tier-card .tier-sub { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 10px; min-height: 26px; }
+.tier-card ul { list-style: none; padding: 0; font-size: 12px; }
+.tier-card ul li { padding: 3px 0; color: var(--text); line-height: 1.4; }
+.tier-card ul li.delta { color: var(--accent); font-weight: 600; padding-top: 6px; border-top: 1px dashed var(--border); margin-top: 6px; }
+.tiers-fee { font-size: 12px; color: var(--muted); margin-top: -12px; margin-bottom: 20px; text-align: center; font-style: italic; }
+.feature-group { margin-bottom: 24px; }
+.feature-group-label { font-family: Georgia, serif; font-size: 14px; font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; }
+.feature-list { list-style: none; padding: 0; }
+.feature-list li { padding: 6px 0; padding-left: 26px; position: relative; font-size: 14px; line-height: 1.5; }
+.feature-list li::before { content: '✓'; position: absolute; left: 0; top: 6px; color: var(--success); font-weight: 700; }
+.roles-list { list-style: none; padding: 0; }
+.roles-list li { padding: 10px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; }
+.roles-list li:last-child { border-bottom: none; }
+.role-name { font-weight: 700; color: var(--primary-dark); }
+.role-desc { color: var(--muted); margin-top: 3px; font-size: 13px; }
+.volume-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; background: var(--card); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-soft); }
+.volume-table th, .volume-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+.volume-table tr:last-child td { border-bottom: none; }
+.volume-table th { background: #F7F3E8; font-weight: 700; color: var(--primary-dark); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.volume-table td:first-child { font-weight: 600; color: var(--primary-dark); }
+.volume-table td:nth-child(2) { font-family: 'SF Mono', Menlo, Consolas, monospace; color: var(--accent); }
+.matrix-section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 40px; margin-bottom: 32px; }
+.matrix-section h2 { font-family: Georgia, serif; font-size: 28px; color: var(--primary-dark); margin-bottom: 6px; }
+.matrix-section .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 15px; }
+.matrix-toggle { background: none; border: 2px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; font-family: inherit; transition: all 0.2s; }
+.matrix-toggle:hover { background: var(--primary); color: white; }
+.matrix-wrap { margin-top: 24px; display: none; overflow-x: auto; }
+.matrix-wrap.visible { display: block; }
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 800px; table-layout: fixed; }
+.matrix-table col.col-feature { width: 30%; }
+.matrix-table col.col-seg { width: 11.66%; }
+.matrix-table th, .matrix-table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--border-soft); vertical-align: middle; word-wrap: break-word; }
+.matrix-table th { background: #F7F3E8; font-weight: 700; color: var(--primary-dark); font-family: Georgia, serif; font-size: 13px; }
+.matrix-table td:first-child, .matrix-table th:first-child { text-align: left; font-weight: 500; color: var(--text); }
+.category-row { background: #EFEAD8; font-family: Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 11px; color: var(--primary-dark); }
+.category-row td { text-align: left; padding: 12px 10px 8px; }
+.check { color: var(--success); font-weight: 700; font-size: 16px; }
+.dash { color: #C8C2B2; }
+.callout { background: linear-gradient(135deg, #F0F4F6 0%, #F7F3E8 100%); border-left: 4px solid var(--accent); border-radius: 8px; padding: 24px 28px; margin-bottom: 32px; }
+.callout h3 { font-family: Georgia, serif; font-size: 20px; color: var(--primary-dark); margin-bottom: 8px; }
+.callout p { color: var(--text); font-size: 15px; line-height: 1.6; }
+.callout strong { color: var(--primary-dark); }
+.scale-note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; margin-bottom: 32px; }
+.scale-note h3 { font-family: Georgia, serif; font-size: 18px; color: var(--primary-dark); margin-bottom: 4px; }
+.scale-note .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; font-style: italic; }
+.scale-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+.scale-list li { padding: 8px 0; font-size: 14px; }
+.scale-list .label { font-family: Georgia, serif; font-weight: 700; color: var(--primary-dark); margin-right: 8px; }
+.scale-list .value { font-family: 'SF Mono', Menlo, Consolas, monospace; color: var(--accent); font-weight: 600; font-size: 13px; }
+footer { text-align: center; padding: 40px 0 32px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border-soft); margin-top: 24px; }
+footer em { font-family: Georgia, serif; }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; gap: 32px; } .scale-list { grid-template-columns: 1fr; } .tiers-split { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .hero { padding: 48px 0 32px; } .hero h1 { font-size: 32px; } .hero .question { font-size: 18px; } .detail { padding: 28px; } .detail-header { flex-direction: column; text-align: center; gap: 14px; } .detail-header h2 { font-size: 28px; } .matrix-section, .scale-note { padding: 24px; } }
+@media print {
+  @page { size: letter landscape; margin: 0.35in; }
+  html, body { background: white; font-size: 10px; }
+  header { padding: 6px 0; border: none; } .logo { font-size: 16px; }
+  .hero { padding: 14px 0 10px; background: none; border: none; }
+  .hero h1 { font-size: 22px; margin-bottom: 6px; } .hero .subtitle { font-size: 11px; max-width: none; } .hero .question { margin-top: 10px; font-size: 14px; }
+  .cards-section { padding: 10px 0; } .cards { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .card { padding: 10px 8px; page-break-inside: avoid; box-shadow: none !important; transform: none !important; border-width: 1px; }
+  .card .icon { width: 24px; height: 24px; margin-bottom: 6px; } .card h3 { font-size: 13px; } .card-tagline { font-size: 9px; min-height: 24px; margin-bottom: 6px; } .card-price { font-size: 10px; }
+  .detail { display: none; }
+  .callout { padding: 10px 14px; margin-bottom: 10px; page-break-inside: avoid; } .callout h3 { font-size: 12px; margin-bottom: 4px; } .callout p { font-size: 10px; line-height: 1.4; }
+  .matrix-section { padding: 12px; margin-bottom: 10px; page-break-before: always; border: none; box-shadow: none; } .matrix-section h2 { font-size: 16px; } .matrix-section .subtitle { font-size: 10px; margin-bottom: 8px; }
+  .matrix-toggle { display: none; } .matrix-wrap { display: block !important; margin-top: 6px; overflow: visible; }
+  .matrix-table { min-width: 0; width: 100%; font-size: 8.5px; } .matrix-table col.col-feature { width: 22%; } .matrix-table col.col-seg { width: 13%; }
+  .matrix-table th, .matrix-table td { padding: 3px 4px; } .matrix-table th { font-size: 9px; } .matrix-table td:first-child, .matrix-table th:first-child { min-width: 0; }
+  .category-row td { padding: 5px 4px 3px; font-size: 8.5px; } .check { font-size: 11px; }
+  .scale-note { padding: 12px 16px; page-break-inside: avoid; border: 1px solid var(--border); box-shadow: none; } .scale-note h3 { font-size: 12px; } .scale-note .sub { font-size: 9px; margin-bottom: 8px; } .scale-list { gap: 4px 24px; } .scale-list li { font-size: 9.5px; padding: 3px 0; } .scale-list .value { font-size: 9.5px; }
+  tr { page-break-inside: avoid; } footer { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header><div class="container"><div class="logo">BlindBook<span style="font-size:14px;">&trade;</span></div></div></header>
+
+<section class="hero"><div class="container">
+  <h1>Find the BlindBook<br>that fits how you hunt.</h1>
+  <p class="subtitle">One platform. Built for five different jobs — from the hunter tracking every bird, to the landowner managing leases across thousands of acres.</p>
+  <p class="question">What are you?</p>
+</div></section>
+
+<div class="container">
+  <section class="cards-section"><div class="cards" id="cards"></div></section>
+  <section class="detail" id="detail"></section>
+
+  <div class="callout">
+    <h3>About properties &amp; privacy</h3>
+    <p>Every user carries their own <strong>Personal Property</strong> — a private map that follows them across any organizations they join. Clubs, Crews, and Outfits have <strong>Org Properties</strong> — shared workspaces admins manage, unlimited at every paid tier. Members never see each other's Personal Properties. Organizations never see each other's Org Properties. A Land Manager sees aggregated data across their owned Crews — but never inside them.</p>
+  </div>
+
+  <section class="matrix-section">
+    <h2>Full feature comparison</h2>
+    <p class="subtitle">Every capability, where it first appears. Each tier includes everything in the tier below.</p>
+    <button class="matrix-toggle" id="matrixToggle">Show full matrix</button>
+    <div class="matrix-wrap" id="matrixWrap">
+      <table class="matrix-table" id="matrixTable">
+        <colgroup><col class="col-feature"><col class="col-seg"><col class="col-seg"><col class="col-seg"><col class="col-seg"><col class="col-seg"><col class="col-seg"></colgroup>
+      </table>
+    </div>
+  </section>
+
+  <div class="scale-note">
+    <h3>Scaling beyond the included base</h3>
+    <p class="sub">Only two things scale past their base — seats on Hunt Crew and guides on Outfitter Team. Everything else is flat.</p>
+    <ul class="scale-list">
+      <li><span class="label">Hunt Crew seats</span><span class="value">+$7/seat above 6 (cap 15)</span></li>
+      <li><span class="label">Outfitter Team guides</span><span class="value">+$25/guide above 5</span></li>
+    </ul>
+  </div>
+</div>
+
+<footer><div class="container"><p>&copy; 2026 WaterfowlAI, Inc. &middot; <em>BlindBook&trade; &middot; WingID&trade; &middot; Wingman&trade;</em></p></div></footer>
+
+<script>
+const segments = {
+  solo: {
+    name: 'Solo', tagline: 'Log every hunt. Learn your patterns.',
+    who: "Individual hunters who want to track every hunt, identify every bird, and get smarter season over season.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    price: { headline: 'Free · $6.99/mo Pro', annual: '$49.99/year — save 30% annually', fee: '' },
+    scaling: 'Flat pricing. No seats. No add-ons.',
+    cardPrice: 'From Free',
+    features: {
+      'Free includes (Waterfowl only)': ['WingID species, sex, and age identification','Personal harvest log with GPS and weather','Field Guide — 30+ waterfowl species','Up to 10 map pins','Personal stats dashboard','Photo gallery tied to every hunt','Opt-in seasonal leaderboard'],
+      'Pro adds ($6.99/mo) — all 5 species': ['Multi-species — Deer, Upland, Waterfowl, Hog, Gator','BlindBook Connect — share leaderboards, galleries, and activity feed with other Pro hunters','Wingman AI on your personal hunts','BandID — USFWS band reporting','Grand Slam tracker','Unlimited map pins','Advanced analytics (year-over-year, time-of-day, weather)','PDF and CSV exports','Weather pattern overlay with movement predictions']
+    },
+    roles: [{ name: 'User', description: 'Single role. The account is yours.' }]
+  },
+  crew: {
+    name: 'Hunt Crew', tagline: 'Your crew. One app.',
+    who: 'Four to fifteen buddies coordinating on shared ground. Peer-governed — one organizer pays the bill and holds the keys. This is where logging hunts together lives.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    price: { headline: '$49/mo · $449/yr', annual: 'Includes 6 seats + unlimited shared properties', fee: '+$7/seat above 6 (cap 15)' },
+    scaling: 'Above 15 members — you are a Club.',
+    cardPrice: 'From $49/mo',
+    features: { 'Everyone gets Solo Pro, plus:': ['Shared harvest log with squad totals','Unlimited Crew Properties with unlimited shared pins','Simple blind reservation (first-come or manual assignment)','Group feed / squad chat','Shared to-dos & task assignment','Wingman squad insights','Organizer Lite web view — one designated admin'] },
+    roles: [{ name: 'Organizer', description: 'One per crew. Billing, seat invites, Crew totals, season export.' },{ name: 'Member', description: 'Everyone else. Full mobile access, shared log, personal pins.' }]
+  },
+  club: {
+    name: 'Club', tagline: 'Built for the people who run the place.',
+    who: 'Formal managed hunting clubs with dues, a member roster, and someone accountable for keeping it all running.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h2"/><path d="M13 9h2"/><path d="M9 13h2"/><path d="M13 13h2"/><path d="M9 17h6"/></svg>',
+    price: { headline: '$149/mo · $1,429/yr', annual: 'Flat — unlimited members, unlimited properties', fee: 'No per-member or per-property fees' },
+    scaling: 'Flat pricing. Contact sales for clubs with 100+ members.',
+    cardPrice: 'From $149/mo',
+    features: { 'Everything in Hunt Crew, plus:': ['Full Command Center (web admin)','Formal member roster with custom fields','Blind draw system — weighted, rotation, priority','Harvest compliance — 49-state season tracking','Map layers and tags','Guest management with day passes and waivers','Inventory management — decoys, boats, lodge supplies, gear','Dues and billing via Stripe','Assessment billing for capital improvements','Wingman Club insights and board-ready reports'] },
+    roles: [{ name: 'Admin', description: 'Full Command Center. Members, draws, compliance, billing.' },{ name: 'Member', description: 'Participates in draws, sees club-wide data, logs hunts.' },{ name: 'Spouse / Partner', description: 'Linked to a Member. Joint harvests, check-in.' },{ name: 'Guest', description: 'Time-bounded access. Waiver required. Limited view.' },{ name: 'Youth', description: 'Member-level with parental controls and mentorship flags.' }]
+  },
+  outfitter: {
+    name: 'Outfitter', tagline: 'Every client booked. Every hunt delivered.',
+    who: 'Guide services and commercial operations selling hunts for money. From a solo guide with one truck and a Lab — to a team of ten. One tier for yourself, one for when you hire.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M20 7h-4V3H8v4H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M8 7h8"/><path d="M12 12v4"/><path d="M10 14h4"/></svg>',
+    scaling: '+ 1% of booking GMV (cap $5,000/yr) · +$25/guide above 5 · Custom for enterprise.',
+    cardPrice: 'From $99/mo + 1%',
+    tiers: [
+      { name: 'Solo', price: '$99/mo', sub: 'Just you — owner and guide.', bullets: ['1 guide (you)', 'Unlimited properties', 'Full Outfitter feature set'] },
+      { name: 'Team', price: '$199/mo', sub: 'You + hired guides, with roster management.', bullets: ['5 guides included (+$25/guide above)', 'Unlimited properties', 'Full Outfitter feature set'], delta: 'Adds Guide management — assignments, stats, access control' }
+    ],
+    tiersFee: '+ 1% of booking GMV on both tiers (capped at $5,000/yr)',
+    features: { 'Both tiers include everything in Club, plus:': ['Guide Mode — field-facing interface for guides during active hunts','Scouting — formalized scout-trip workflow with assignments','Mobile waivers & e-docs with legal audit trail','Deposit & payment processing via Stripe Connect','Multi-species support for combo operations (duck + deer + hog + upland + gator)'] },
+    roles: [{ name: 'Owner', description: 'Full admin, billing, commercial ops, legal authority.' },{ name: 'Manager', description: 'Operational admin. Guides, bookings, calendar. No billing.' },{ name: 'Guide', description: 'Assigned trips, harvest logging, client interaction.' },{ name: 'Staff', description: 'Lodge, cook, driver. Limited operational access.' },{ name: 'Client', description: 'External. Trip view, waiver, harvest view.' },{ name: 'Plus Club roles', description: 'For hybrid operations running a member-side program.' }]
+  },
+  landManager: {
+    name: 'Land Manager', tagline: 'Every lease. One view.',
+    who: 'Landowners, farm managers, and timber companies who lease hunting rights to multiple groups and want visibility across all of them — without breaking tenant privacy.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg>',
+    price: { headline: 'Per-Crew + volume discount', annual: 'Each lease gets its own full Hunt Crew', fee: 'Volume pricing kicks in at 3 managed Crews' },
+    scaling: 'Add properties as you grow.',
+    cardPrice: 'From $44/Crew',
+    features: { 'Each lease gets a full Hunt Crew, and you get:': ['Dropdown access to every Crew from one dashboard','Monthly rollup PDF across all your properties','Aggregated harvest and pressure data (tenant privacy preserved)','Broadcast to-dos and operational alerts to all tenant Crews','Volume pricing on managed Crews'] },
+    roles: [{ name: 'Landowner', description: 'Parent account. Dropdown across all owned Crews. Rollup PDF. Billing.' },{ name: 'Crew Organizer / Members', description: 'Standard Hunt Crew roles. See only their own Crew.' }],
+    volumeTable: [['1–2', '$49', '$49–98'],['3–5', '$44 (10% off)', '$132–220'],['6–10', '$42 (14% off)', '$252–420'],['11–20', '$39 (20% off)', '$429–780'],['20+', 'Custom', 'Contact sales']]
+  }
+};
+
+const order = ['solo', 'crew', 'club', 'outfitter', 'landManager'];
+let active = 'solo';
+
+function renderCards() {
+  const c = document.getElementById('cards');
+  c.innerHTML = order.map(k => {
+    const s = segments[k];
+    return `<div class="card ${k === active ? 'active' : ''}" data-key="${k}"><div class="icon">${s.icon}</div><h3>${s.name}</h3><div class="card-tagline">${s.tagline}</div><div class="card-price">${s.cardPrice}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.card').forEach(el => { el.addEventListener('click', () => { active = el.dataset.key; renderCards(); renderDetail(); }); });
+}
+
+function renderPriceBlock(s) {
+  if (s.tiers) {
+    let cards = s.tiers.map(t => `
+      <div class="tier-card">
+        <h5>${t.name}</h5>
+        <div class="tier-price">${t.price}</div>
+        <div class="tier-sub">${t.sub}</div>
+        <ul>
+          ${t.bullets.map(b => `<li>${b}</li>`).join('')}
+          ${t.delta ? `<li class="delta">${t.delta}</li>` : ''}
+        </ul>
+      </div>`).join('');
+    let feeLine = s.tiersFee ? `<div class="tiers-fee">${s.tiersFee}</div>` : '';
+    let scalingLine = s.scaling ? `<div class="price-card" style="padding:14px 18px;margin-bottom:24px;"><div class="scaling" style="margin-top:0;padding-top:0;border-top:none;font-style:italic;font-size:12px;">${s.scaling}</div></div>` : '';
+    return `<div class="tiers-split">${cards}</div>${feeLine}${scalingLine}`;
+  }
+  return `<div class="price-card">
+    <div class="headline">${s.price.headline}</div>
+    ${s.price.annual ? `<div class="annual">${s.price.annual}</div>` : ''}
+    ${s.price.fee ? `<div class="fee">${s.price.fee}</div>` : ''}
+    <div class="scaling">${s.scaling}</div>
+  </div>`;
+}
+
+function renderDetail() {
+  const s = segments[active]; const c = document.getElementById('detail');
+  let features = '';
+  for (const [label, items] of Object.entries(s.features)) {
+    features += `<div class="feature-group"><div class="feature-group-label">${label}</div><ul class="feature-list">${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+  }
+  const roles = `<ul class="roles-list">${s.roles.map(r => `<li><div class="role-name">${r.name}</div><div class="role-desc">${r.description}</div></li>`).join('')}</ul>`;
+  let volume = '';
+  if (s.volumeTable) { volume = `<div class="detail-section"><h4>Volume pricing</h4><table class="volume-table"><thead><tr><th>Crews</th><th>Per-Crew</th><th>Monthly total</th></tr></thead><tbody>${s.volumeTable.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`; }
+  c.innerHTML = `<div class="detail-header"><div class="icon">${s.icon}</div><div><h2>${s.name}</h2><div class="detail-tagline">${s.tagline}</div></div></div><div class="detail-grid"><div>${renderPriceBlock(s)}<div class="detail-section"><h4>Who it is for</h4><p>${s.who}</p></div>${volume}<div class="detail-section"><h4>Roles</h4>${roles}</div></div><div>${features}</div></div>`;
+}
+
+const matrixRows = [
+  { category: 'Core mobile' },
+  { label: 'WingID species ID', values: [true, true, true, true, true, 'via Crews'] },
+  { label: 'Personal harvest log', values: [true, true, true, true, true, 'via Crews'] },
+  { label: 'Field Guide (30+ species)', values: [true, true, true, true, true, 'via Crews'] },
+  { label: 'Multi-species (Deer, Upland, Waterfowl, Hog, Gator)', values: ['Waterfowl', 'All 5', 'All 5', 'All 5', 'All 5', 'via Crews'] },
+  { label: 'Personal Property (private map)', values: ['10 pins', 'Unlimited', true, true, true, 'via Crews'] },
+  { label: 'Opt-in seasonal leaderboard', values: [true, true, true, true, true, 'via Crews'] },
+  { category: 'Personal Pro' },
+  { label: 'BlindBook Connect (share with Pro hunters)', values: [false, true, true, true, true, 'via Crews'] },
+  { label: 'Advanced analytics', values: [false, true, true, true, true, 'via Crews'] },
+  { label: 'BandID™', values: [false, true, true, true, true, 'via Crews'] },
+  { label: 'Grand Slam tracker', values: [false, true, true, true, true, 'via Crews'] },
+  { label: 'Wingman AI (personal)', values: [false, true, true, true, true, 'via Crews'] },
+  { label: 'Exports (PDF/CSV)', values: [false, true, true, true, true, '+ rollup'] },
+  { label: 'Weather pattern overlay', values: [false, true, true, true, true, 'via Crews'] },
+  { category: 'Group coordination' },
+  { label: 'Shared harvest log', values: [false, false, true, true, true, 'via Crews'] },
+  { label: 'Org Properties (shared maps)', values: [false, false, 'Unlimited', 'Unlimited', 'Unlimited', 'N via Crews'] },
+  { label: 'Simple blind reservation', values: [false, false, true, true, true, 'via Crews'] },
+  { label: 'Group feed / squad chat', values: [false, false, true, true, true, 'via Crews'] },
+  { label: 'Shared to-dos & task assignment', values: [false, false, true, true, true, 'via Crews'] },
+  { label: 'Wingman group insights', values: [false, false, 'Squad', 'Club', 'Outfit', 'Aggregated'] },
+  { label: 'Organizer Lite web view', values: [false, false, true, false, false, false] },
+  { category: 'Club governance' },
+  { label: 'Full Command Center', values: [false, false, false, true, true, false] },
+  { label: 'Member roster + roles', values: [false, false, false, true, true, false] },
+  { label: 'Blind draw system', values: [false, false, false, true, true, false] },
+  { label: 'Harvest compliance', values: [false, false, false, true, true, false] },
+  { label: 'Map layers / tags', values: [false, false, false, true, true, false] },
+  { label: 'Guest management', values: [false, false, false, true, true, false] },
+  { label: 'Inventory management (decoys, boats, gear)', values: [false, false, false, true, true, false] },
+  { label: 'Dues & billing', values: [false, false, false, true, true, false] },
+  { category: 'Outfitter commercial' },
+  { label: 'Guide Mode (field-facing UX)', values: [false, false, false, false, true, false] },
+  { label: 'Scouting (formalized workflow)', values: [false, false, false, false, true, false] },
+  { label: 'Mobile waivers & e-docs', values: [false, false, false, false, true, false] },
+  { label: 'Deposit & payment processing', values: [false, false, false, false, true, false] },
+  { label: 'Guide management (assignments, stats, access)', values: [false, false, false, false, 'Team only', false] },
+  { category: 'Land Manager' },
+  { label: 'Crew dropdown / org switcher', values: [false, false, false, false, false, true] },
+  { label: 'Monthly rollup PDF', values: [false, false, false, false, false, true] },
+  { label: 'Volume pricing on Crews', values: [false, false, false, false, false, true] }
+];
+
+function renderMatrix() {
+  const t = document.getElementById('matrixTable');
+  const existingColgroup = t.querySelector('colgroup');
+  let h = '<thead><tr><th>Capability</th><th>Solo Free</th><th>Solo Pro</th><th>Hunt Crew</th><th>Club</th><th>Outfitter</th><th>Land Mgr</th></tr></thead><tbody>';
+  matrixRows.forEach(r => {
+    if (r.category) { h += `<tr class="category-row"><td colspan="7">${r.category}</td></tr>`; }
+    else {
+      h += `<tr><td>${r.label}</td>`;
+      r.values.forEach(v => {
+        if (v === true) h += '<td><span class="check">✓</span></td>';
+        else if (v === false) h += '<td><span class="dash">—</span></td>';
+        else h += `<td style="font-size:12px;color:var(--muted);">${v}</td>`;
+      });
+      h += '</tr>';
+    }
+  });
+  h += '</tbody>';
+  if (existingColgroup) existingColgroup.insertAdjacentHTML('afterend', h);
+  else t.innerHTML = h;
+}
+
+document.getElementById('matrixToggle').addEventListener('click', function() {
+  const w = document.getElementById('matrixWrap');
+  if (w.classList.contains('visible')) { w.classList.remove('visible'); this.textContent = 'Show full matrix'; }
+  else { w.classList.add('visible'); this.textContent = 'Hide matrix'; }
+});
+
+renderCards(); renderDetail(); renderMatrix();
+</script>
+</body>
+</html>
